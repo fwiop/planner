@@ -1,0 +1,63 @@
+<!-- === planner.html === -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامه‌ریز روزانه</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7e22ce" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- فونت و سبک‌ها -->
+  <link rel="stylesheet" href="planner.css" />
+</head>
+
+<body id="body" class="p-2 sm:p-6 flex justify-center min-h-screen transition-colors duration-500">
+  <div id="container-box" class="container-box w-full max-w-5xl bg-white rounded-2xl p-5 sm:p-6 shadow-xl transition-all duration-500">
+
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-4">
+      <h1 class="text-2xl sm:text-3xl font-bold text-purple-800">✨ برنامه‌ریز روزانه من ✨</h1>
+      <button onclick="toggleDark()" id="dark-toggle" class="px-3 py-2 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition text-xl">
+        <span id="dark-icon">☀️</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6">
+
+      <!-- دسته‌ها -->
+      <div class="w-full lg:w-1/4 space-y-3">
+        <button onclick="setCategory('all')" class="category-btn w-full p-3 rounded-xl hover:scale-105 transition-transform">📋 کل برنامه‌ها</button>
+        <button onclick="setCategory('medicine')" class="category-btn w-full p-3 rounded-xl hover:scale-105 transition-transform">💊 داروها</button>
+        <button onclick="setCategory('study')" class="category-btn w-full p-3 rounded-xl hover:scale-105 transition-transform">📚 درس</button>
+        <button onclick="setCategory('other')" class="category-btn w-full p-3 rounded-xl hover:scale-105 transition-transform">📝 متفرقه</button>
+      </div>
+
+      <!-- محتوای کارها -->
+      <div class="w-full lg:w-3/4">
+        <h2 id="category-title" class="text-xl font-semibold mb-3">کل برنامه‌ها</h2>
+
+        <div id="task-list" class="space-y-3"></div>
+
+        <!-- افزودن کار -->
+        <div class="flex gap-2 mt-4">
+          <input id="task-input" type="text" class="flex-1 p-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="افزودن کار...">
+          <button onclick="addTask()" class="px-4 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition">+</button>
+        </div>
+
+        <h3 class="text-lg font-bold mt-6">✔ انجام‌شده‌ها</h3>
+        <div id="done-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- صدای بیپ -->
+  <audio id="beep" src="beep.mp3"></audio>
+
+  <script src="planner.js"></script>
+</body>
+</html>
